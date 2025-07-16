@@ -1,0 +1,22 @@
+{
+	"widgettype":"PopupWindow",
+	"options":{
+		"width":"80%",
+		"height":"80%",
+		"widget":"center",
+		"modal":true,
+		"auto_open":true,
+		"resizable":true,
+		"archor":"tl",
+		"icon":"/bricks/imgs/tag.png",
+		"title":"标签管理"
+	},
+	"subwidgets":[
+		{
+			"widgettype":"urlwidget",
+			"options":{
+				"url":"{{entire_url('tags')}}"
+			}
+		}
+	]
+}

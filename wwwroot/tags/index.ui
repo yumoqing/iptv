@@ -1,0 +1,82 @@
+
+{
+    "widgettype":"Tabular",
+    "options":{
+
+
+		"title":"标签表",
+
+
+
+		"css":"card",
+
+		"editable":{
+			"new_data_url":"{{entire_url('add_tags.dspy')}}",
+			"delete_data_url":"{{entire_url('delete_tags.dspy')}}",
+			"update_data_url":"{{entire_url('update_tags.dspy')}}"
+		},
+
+
+        "data_url":"{{entire_url('./get_tags.dspy')}}",
+		"data_method":"GET",
+		"data_params":{{json.dumps(params_kw, indent=4)}},
+		"row_options":{
+
+
+
+
+			"browserfields": {
+    "exclouded": [
+        "id",
+        "userid"
+    ],
+    "cwidth": {},
+    "alters": null
+},
+
+
+			"editexclouded":[
+    "id",
+    "userid"
+],
+
+			"fields":[
+    {
+        "name": "id",
+        "title": "id",
+        "type": "str",
+        "length": 32,
+        "cwidth": 18,
+        "uitype": "str",
+        "datatype": "str",
+        "label": "id"
+    },
+    {
+        "name": "userid",
+        "title": "\u7528\u6237id",
+        "type": "str",
+        "length": 32,
+        "cwidth": 18,
+        "uitype": "str",
+        "datatype": "str",
+        "label": "\u7528\u6237id"
+    },
+    {
+        "name": "tag",
+        "title": "\u6807\u7b7e\u540d\u79f0",
+        "type": "str",
+        "length": 400,
+        "cwidth": 18,
+        "uitype": "text",
+        "rows": 4,
+        "datatype": "str",
+        "label": "\u6807\u7b7e\u540d\u79f0"
+    }
+]
+        },  
+
+        "page_rows":160,
+        "cache_limit":5
+    }
+
+}

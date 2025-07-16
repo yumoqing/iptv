@@ -1,0 +1,23 @@
+{
+	"widgettype":"BoxViewer",
+	"options":{
+		"dataloader":{
+			"widgettype":"RelatedLoader",
+			"options":{
+				"page_rows":60,
+				"dataurl":"{{entire_url('get_channels.dspy')}}",
+				"params":{
+				}
+			}
+		},
+		"boxwidth":14,
+		"boxheight":8,
+		"viewer":{
+			"widgettype":"urlwidget",
+			"options":{
+				"url":"{{entire_url('channel_box.ui')}}",
+				"params":{{json.dumps(params_kw)}}
+			}   
+		}       
+	}               
+}

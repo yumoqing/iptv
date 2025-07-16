@@ -1,0 +1,3 @@
+prog = 'get_channels.dspy'
+db = DBPools()
+

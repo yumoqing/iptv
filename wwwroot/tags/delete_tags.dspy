@@ -1,0 +1,30 @@
+
+ns = {
+    'id':params_kw['id'],
+}
+
+userid = await get_user()
+ns['userid'] = userid
+
+db = DBPools()
+async with db.sqlorContext('iptvdb') as sor:
+    r = await sor.D('tags', ns)
+    print('delete success');
+    return {
+        "widgettype":"Message",
+        "options":{
+            "title":"Delete Success",
+			"timeout":3,
+            "message":"ok"
+        }
+    }
+
+print('Delete failed');
+return {
+    "widgettype":"Error",
+    "options":{
+        "title":"Delete Error",
+		"timeout":3,
+        "message":"failed"
+    }
+}

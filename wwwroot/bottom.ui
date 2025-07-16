@@ -1,0 +1,14 @@
+{
+	"widgettype":"HBox",
+	"options":{
+		"cheight":2.5
+	},
+	"subwidgets":[
+		{
+			"widgettype":"Text",
+			"options":{
+				"text":"© 2024 版权所有, 慢龟终至"
+			}
+		}
+	]
+}

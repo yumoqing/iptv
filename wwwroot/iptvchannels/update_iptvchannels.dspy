@@ -1,0 +1,24 @@
+
+ns = params_kw.copy()
+db = DBPools()
+async with db.sqlorContext('iptvdb') as sor:
+    r = await sor.U('iptvchannels', ns)
+    print('update success');
+    return {
+        "widgettype":"Message",
+        "options":{
+            "title":"Update Success",
+			"timeout":3,
+            "message":"ok"
+        } 
+    }
+        
+print('update failed');
+return {
+    "widgettype":"Error",
+    "options":{
+        "title":"Update Error",
+		"timeout":3,
+        "message":"failed"
+    }
+}

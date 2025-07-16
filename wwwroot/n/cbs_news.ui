@@ -1,0 +1,14 @@
+{
+	"widgettype":"NewVideo",
+	"id":"vplayer",
+	"options":{
+		"h_pattern":{
+			"iptv.bsppo.com":"referer:https://github.com",
+			"alicloudccp.com":"referer:https://www.aliyundrive.com/"
+		},  
+		"source":"https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8",
+		"allow_stretch":true,
+		"keep_ratio":true,
+		"play":true
+	}   
+}

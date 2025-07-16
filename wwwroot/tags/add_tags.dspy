@@ -1,0 +1,31 @@
+
+ns = params_kw.copy()
+id = params_kw.id
+if not id or len(id) > 32:
+	id = uuid()
+ns['id'] = id
+
+userid = await get_user()
+ns['userid'] = userid
+
+db = DBPools()
+async with db.sqlorContext('iptvdb') as sor:
+    r = await sor.C('tags', ns.copy())
+    return {
+        "widgettype":"Message",
+        "options":{
+			"user_data":ns,
+            "title":"Add Success",
+			"timeout":3,
+            "message":"ok"
+        }
+    }
+
+return {
+    "widgettype":"Error",
+    "options":{
+        "title":"Add Error",
+		"timeout":3,
+        "message":"failed"
+    }
+}

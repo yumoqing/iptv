@@ -1,0 +1,46 @@
+{
+	"id":"sysmenu",
+	"widgettype":"Menu",
+	"options":{
+		"width":"240px",
+		"target":"center",
+		"items":[
+{% if get_user() %}
+			{
+				"name":"tags",
+				"label":"标签管理",
+				"url":"{{entire_url('tags.ui')}}"
+			},
+			{
+				"name":"addchannels",
+				"label":"添加频道",
+				"url":"{{entire_url('add_channels.ui')}}"
+			},
+{% else %}
+			{
+				"name":"login",
+				"label":"登录",
+				"url":"{{entire_url('login.ui')}}"
+			},
+{% endif %}
+			{
+				"name":"addchannels",
+				"label":"搜索频道",
+				"url":"{{entire_url('iptvchannels.ui')}}"
+			},
+{% if params_kw._is_mobile != '1' %}
+			{
+				"name":"tv_mode",
+				"label":"电视模式",
+				"url":"{{entire_url('tv.ui')}}"
+			}
+{% else %}
+			{
+				"name":"acc_config",
+				"label":"遥控器",
+				"url":"{{entire_url('rc.ui')}}"
+			}
+{% endif %}
+		]
+	}
+}

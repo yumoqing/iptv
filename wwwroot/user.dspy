@@ -1,0 +1,3 @@
+userid = params_kw.get('userid')
+await remember_user(userid)
+return 'ok'

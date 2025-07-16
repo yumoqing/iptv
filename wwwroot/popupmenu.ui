@@ -1,0 +1,29 @@
+{
+	"widgettype":"Popup",
+	"options":{
+		"archor":"tl",
+		"widget":"center",
+		"auto_open":true,
+		"auto_dismiss":true,
+		"auto_destroy":true,
+		"movable":true,
+		"timeout":0
+	},
+	"subwidgets":[
+		{
+			"widgettype":"urlwidget",
+			"options":{
+				"url":"{{entire_url('sysmenu.ui')}}"
+			}
+		}
+	],
+	"binds":[
+		{
+			"wid":"sysmenu",
+			"event":"command",
+			"actiontype":"script",
+			"target":"self",
+			"script":"this.dismiss()"
+		}
+	]
+}

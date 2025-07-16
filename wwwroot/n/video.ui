@@ -1,0 +1,13 @@
+{
+	"widgettype":"NewVideo",
+	"id":"vplayer",
+	"options":{
+		"h_pattern":{
+			"iptv.bsppo.com":"referer:https://github.com",
+			"alicloudccp.com":"referer:https://www.aliyundrive.com/"
+		},  
+		"allow_stretch":true,
+		"keep_ratio":true,
+		"play":true
+	}   
+}

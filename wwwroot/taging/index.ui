@@ -1,0 +1,79 @@
+
+{
+    "widgettype":"Tabular",
+    "options":{
+
+
+		"title":"打标签",
+
+
+
+		"css":"card",
+
+		"editable":{
+			"new_data_url":"{{entire_url('add_taging.dspy')}}",
+			"delete_data_url":"{{entire_url('delete_taging.dspy')}}",
+			"update_data_url":"{{entire_url('update_taging.dspy')}}"
+		},
+
+
+        "data_url":"{{entire_url('./get_taging.dspy')}}",
+		"data_method":"GET",
+		"data_params":{{json.dumps(params_kw, indent=4)}},
+		"row_options":{
+
+
+
+
+			"browserfields": {
+    "exclouded": [
+        "id"
+    ],
+    "cwidth": {},
+    "alters": null
+},
+
+
+			"editexclouded":[
+    "id"
+],
+
+			"fields":[
+    {
+        "name": "id",
+        "title": "id",
+        "type": "str",
+        "length": 32,
+        "cwidth": 18,
+        "uitype": "str",
+        "datatype": "str",
+        "label": "id"
+    },
+    {
+        "name": "channelid",
+        "title": "\u9891\u9053id",
+        "type": "str",
+        "length": 32,
+        "cwidth": 18,
+        "uitype": "str",
+        "datatype": "str",
+        "label": "\u9891\u9053id"
+    },
+    {
+        "name": "tagid",
+        "title": "\u6807\u7b7eid",
+        "type": "str",
+        "length": 32,
+        "cwidth": 18,
+        "uitype": "str",
+        "datatype": "str",
+        "label": "\u6807\u7b7eid"
+    }
+]
+        },  
+
+        "page_rows":160,
+        "cache_limit":5
+    }
+
+}

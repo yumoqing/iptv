@@ -1,0 +1,54 @@
+
+ns = params_kw.copy()
+
+userid = await get_user()
+ns['userid'] = userid
+
+print(f'get_tags.dspy:{ns=}')
+if not ns.get('page'):
+    ns['page'] = 1 
+if not ns.get('sort'):
+
+	ns['sort'] = 'id'
+
+filterjson = params_kw.get('data_filter')
+if not filterjson:
+	fields = [ f['name'] for f in [
+    {
+        "name": "id",
+        "title": "id",
+        "type": "str",
+        "length": 32
+    },
+    {
+        "name": "userid",
+        "title": "\u7528\u6237id",
+        "type": "str",
+        "length": 32
+    },
+    {
+        "name": "tag",
+        "title": "\u6807\u7b7e\u540d\u79f0",
+        "type": "str",
+        "length": 400
+    }
+] ]
+	filterjson = default_filterjson(fields, ns)
+sql = '''select * from tags where 1=1 {}'''
+if filterjson:
+	dbf = DBFilter(filterjson)
+	conds = dbf.gen(ns)
+	if conds:
+		ns.update(dbf.consts)
+		sql = sql.format(' and ' + conds)
+else:
+	sql = sql.format('')
+print(f'{sql=}')
+db = DBPools()
+async with db.sqlorContext('iptvdb') as sor:
+    r = await sor.sqlPaging(sql, ns) 
+    return r
+return {
+	"total":0,
+	"rows":[]
+}
