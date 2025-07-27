@@ -19,7 +19,7 @@
 				"user":"test",
 				"db":"iptvdb",
 				"password":"QUZVcXg5V1p1STMybG5Ia6mX9D0v7+g=",
-				"host":"localhost"
+				"host":"db"
 			}
 		}
 	},
@@ -29,7 +29,7 @@
 		],
 		"client_max_size":10000,
 		"host":"0.0.0.0",
-		"port":10180,
+		"port":9184,
 		"coding":"utf-8",
 		"ssl_gg":{
 			"crtfile":"$[workdir]$/conf/www.bsppo.com.pem",
@@ -59,15 +59,8 @@
 			[".dspy","dspy"],
 			[".md","md"]
 		],
-		"rsakey":{
-			"privatekey":"$[workdir]$/conf/rsa_private_key.pem",
-			"publickey":"$[workdir]$/conf/rsa_public_key.pem"
-		},
 		"session_max_time":3000,
-		"session_issue_time":2500,
-		"session_redis_oops":{
-			"url":"redis://127.0.0.1:6379"
-		}
+		"session_issue_time":2500
 	},
 	"langMapping":{
 		"zh-Hans-CN":"zh-cn",

@@ -8,8 +8,8 @@ try:
 			"cwidth":21,
 			"cheight":15,
 			"archor":"cc",
-			"auto_open":true,
-			"auto_dismiss":true,
+			"auto_open":True,
+			"auto_dismiss":True,
 			"title":"Success",
 			"message":"add success"
 		}
@@ -22,8 +22,8 @@ except Exception as e:
 			"cwidth":21,
 			"cheight":15,
 			"archor":"cc",
-			"auto_open":true,
-			"auto_dismiss":true,
+			"auto_open":True,
+			"auto_dismiss":True,
 			"title":"Error",
 			"message":str(e)
 		}

@@ -6,15 +6,19 @@ import os
 import asyncio
 from datetime import datetime
 from appPublic.jsonConfig import getConfig
-from appPublic.httpclient import HttpClient
+from appPublic.streamhttpclient import StreamHttpClient
 from appPublic.uniqueID import getID
 from appPublic.log import debug
 from sqlor.dbpools import DBPools
 import m3u
 
 async def download(url):
-	client = HttpClient()
-	txt = await client.request(url, 'GET')
+	client = StreamHttpClient()
+	bin = await client.request('GET', url)
+	if bin is None:
+		debug(f'request {url=} error')
+		return None
+	txt = bin.decode('utf-8')
 	clist = m3u.m3uParser(txt)
 	return clist
 

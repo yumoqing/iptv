@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+cdir=$(pwd)
+mdir=~/py
+for m in appbase rbac
+do
+	cd $mdir/$m
+	git pull
+	pip install
+	cd models
+	xls2ddl mysql . > mysql.ddl.sql
+	mysql -h db -utest -ptest123 iptvdb < mysql.ddl.sql
+	cd ../json
+	./build.sh
+	ln -s $mdir/$m/wwwroot $cdir/wwwroot/$m
+done
+

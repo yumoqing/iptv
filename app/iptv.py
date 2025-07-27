@@ -8,6 +8,11 @@ from sqlor.dbpools import DBPools
 from ahserver.webapp import webapp
 from downloadchannels import load_url_iptv
 from time import time
+from appbase.init import load_appbase
+from rbac.init import load_rbac
+
+def get_module_dbname(m):
+	return 'iptvdb'
 
 async def get_channel_by_id(id):
 	db = DBPools()
@@ -21,6 +26,9 @@ async def get_channel_by_id(id):
 
 def init_func():
 	g = ServerEnv()
+	load_appbase()
+	load_rbac()
+	g.get_module_dbname = get_module_dbname
 	g.load_url_iptv = load_url_iptv
 	g.get_channel_by_id = get_channel_by_id
 

@@ -1,24 +1,18 @@
 
--- ./iptvchannels.xlsx
+-- ./userapp.xlsx
 
 
 
 
 
-drop table if exists iptvchannels;
-CREATE TABLE iptvchannels
+drop table if exists userapp;
+CREATE TABLE userapp
 (
 
-  `id` VARCHAR(32)   comment '编号',
-  `tv_group` VARCHAR(500)   comment '频道组',
-  `tv_name` VARCHAR(500)   comment '频道名称',
-  `logo_url` VARCHAR(1000)   comment '台标url',
-  `url` VARCHAR(1000)   comment 'url',
-  `media_type` VARCHAR(100)   comment '媒体类型',
-  `download_date` VARCHAR(10)   comment '下载日期',
-  `channel_delay` int   comment '频道延迟',
-  `channel_grade` int   comment '频道等级',
-  `del_flg` VARCHAR(1)   comment '删除标志'
+  `id` VARCHAR(32)   comment 'id',
+  `userid` VARCHAR(32)   DEFAULT '0' comment '用户id',
+  `appname` VARCHAR(99)   comment '应用名称',
+  `apikey` VARCHAR(400)   comment 'apikey'
 
 
 ,primary key(id)
@@ -27,12 +21,60 @@ CREATE TABLE iptvchannels
 )
 engine=innodb 
 default charset=utf8 
-comment 'IPTV频道清单'
+comment '用户应用'
 ;
 
-CREATE  INDEX iptvchannels_idx1 ON iptvchannels(tv_group);
-CREATE  INDEX iptvchannels_idx2 ON iptvchannels(tv_name);
-CREATE UNIQUE INDEX iptvchannels_idx3 ON iptvchannels(url);
+
+-- ./userroles.xlsx
+
+
+
+
+
+drop table if exists userrole;
+CREATE TABLE userrole
+(
+
+  `id` VARCHAR(32)   comment '用户id',
+  `userid` VARCHAR(32)   comment '用户id',
+  `roleid` VARCHAR(32)   comment '角色id'
+
+
+,primary key(id)
+
+
+)
+engine=innodb 
+default charset=utf8 
+comment '用户角色'
+;
+
+
+-- ./device.xlsx
+
+
+
+
+
+drop table if exists device;
+CREATE TABLE device
+(
+
+  `id` VARCHAR(32)   comment 'id',
+  `name` VARCHAR(255)   comment '设备名称',
+  `takeover_flg` VARCHAR(1)   comment '接管标志',
+  `userid` VARCHAR(32)   comment '用户id'
+
+
+,primary key(id)
+
+
+)
+engine=innodb 
+default charset=utf8 
+comment '设备表'
+;
+
 
 -- ./userapikey.xlsx
 
@@ -64,45 +106,20 @@ comment '用户api密码表'
 CREATE UNIQUE INDEX userapikey_idx1 ON userapikey(providerid,customerid);
 CREATE  INDEX userapikey_idx2 ON userapikey(customerid);
 
--- ./userroles.xlsx
+-- ./playhistory.xlsx
 
 
 
 
 
-drop table if exists userrole;
-CREATE TABLE userrole
-(
-
-  `id` VARCHAR(32)   comment '用户id',
-  `userid` VARCHAR(32)   comment '用户id',
-  `roleid` VARCHAR(32)   comment '角色id'
-
-
-,primary key(id)
-
-
-)
-engine=innodb 
-default charset=utf8 
-comment '用户角色'
-;
-
-
--- ./appcodes_kv.xlsx
-
-
-
-
-
-drop table if exists appcodes_kv;
-CREATE TABLE appcodes_kv
+drop table if exists playhistory;
+CREATE TABLE playhistory
 (
 
   `id` VARCHAR(32)   comment 'id',
-  `parentid` VARCHAR(32)   comment '父id',
-  `k` VARCHAR(32)   comment '键',
-  `v` VARCHAR(255)   comment '值'
+  `deviceid` VARCHAR(32)   comment '设备id',
+  `channelid` VARCHAR(32)   comment '频道id',
+  `playtime` TIMESTAMP DEFAULT CURRENT_TIMESTAMP   comment '开始时间'
 
 
 ,primary key(id)
@@ -111,51 +128,8 @@ CREATE TABLE appcodes_kv
 )
 engine=innodb 
 default charset=utf8 
-comment '编码键值表'
+comment '播放历史'
 ;
-
-CREATE UNIQUE INDEX appcodes_kv_idx1 ON appcodes_kv(parentid,k);
-CREATE  INDEX appcodes_kv_idx2 ON appcodes_kv(parentid);
-insert into appcodes_kv (id,parentid,k,v) values ('code0001','resp_mode','0','stream');
-insert into appcodes_kv (id,parentid,k,v) values ('code0002','resp_mode','1','sync');
-insert into appcodes_kv (id,parentid,k,v) values ('code0003','resp_mode','2','async');
-insert into appcodes_kv (id,parentid,k,v) values ('code0004','params_type','0','model');
-insert into appcodes_kv (id,parentid,k,v) values ('code0005','params_type','1','modelinstance');
-insert into appcodes_kv (id,parentid,k,v) values ('code0006','params_type','2','user');
-insert into appcodes_kv (id,parentid,k,v) values ('code0007','params_type','3','session');
-insert into appcodes_kv (id,parentid,k,v) values ('code0008','code_hierarchy','0','one l');
-insert into appcodes_kv (id,parentid,k,v) values ('code0009','code_hierarchy','1','hierarchy');
-insert into appcodes_kv (id,parentid,k,v) values ('code0010','minimax_acc_status','0','enabled');
-insert into appcodes_kv (id,parentid,k,v) values ('code0011','minimax_acc_status','2','disabled');
-insert into appcodes_kv (id,parentid,k,v) values ('code0012','datatype','str','str');
-insert into appcodes_kv (id,parentid,k,v) values ('code0013','datatype','char','char');
-insert into appcodes_kv (id,parentid,k,v) values ('code0014','datatype','short','short');
-insert into appcodes_kv (id,parentid,k,v) values ('code0015','datatype','long','long');
-insert into appcodes_kv (id,parentid,k,v) values ('code0016','datatype','llong','llong');
-insert into appcodes_kv (id,parentid,k,v) values ('code0017','datatype','date','date');
-insert into appcodes_kv (id,parentid,k,v) values ('code0018','datatype','time','time');
-insert into appcodes_kv (id,parentid,k,v) values ('code0019','datatype','timestamp','timestamp');
-insert into appcodes_kv (id,parentid,k,v) values ('code0020','datatype','float','float');
-insert into appcodes_kv (id,parentid,k,v) values ('code0021','datatype','double','double');
-insert into appcodes_kv (id,parentid,k,v) values ('code0022','datatype','ddouble','ddouble');
-insert into appcodes_kv (id,parentid,k,v) values ('code0023','datatype','decimal','decimal');
-insert into appcodes_kv (id,parentid,k,v) values ('code0024','uitype','str','str');
-insert into appcodes_kv (id,parentid,k,v) values ('code0025','uitype','text','text');
-insert into appcodes_kv (id,parentid,k,v) values ('code0026','uitype','date','date');
-insert into appcodes_kv (id,parentid,k,v) values ('code0027','uitype','int','int');
-insert into appcodes_kv (id,parentid,k,v) values ('code0028','uitype','float','float');
-insert into appcodes_kv (id,parentid,k,v) values ('code0029','uitype','file','file');
-insert into appcodes_kv (id,parentid,k,v) values ('code0030','uitype','email','email');
-insert into appcodes_kv (id,parentid,k,v) values ('code0031','uitype','tel','tel');
-insert into appcodes_kv (id,parentid,k,v) values ('code0032','uitype','audiotext','audiotext');
-insert into appcodes_kv (id,parentid,k,v) values ('code0033','uitype','password','password');
-insert into appcodes_kv (id,parentid,k,v) values ('code0034','uitype','checkbox','checkbox');
-insert into appcodes_kv (id,parentid,k,v) values ('code0035','uitype','check','check');
-insert into appcodes_kv (id,parentid,k,v) values ('code0036','uitype','code','code');
-insert into appcodes_kv (id,parentid,k,v) values ('code0037','yesno','1','yes');
-insert into appcodes_kv (id,parentid,k,v) values ('code0038','yesno','0','no');
-insert into appcodes_kv (id,parentid,k,v) values ('code0039','org_type','0','personal');
-insert into appcodes_kv (id,parentid,k,v) values ('code0040','org_type','1','organization');
 
 
 -- ./appcodes.xlsx
@@ -192,84 +166,6 @@ insert into appcodes (id,name,hierarchy_flg) values ('yesno','是否选项','0')
 insert into appcodes (id,name,hierarchy_flg) values ('org_type','机构类型','0');
 
 
--- ./userdepartment.xlsx
-
-
-
-
-
-drop table if exists userdepartment;
-CREATE TABLE userdepartment
-(
-
-  `id` VARCHAR(32)   comment 'id',
-  `userid` VARCHAR(32)   comment '用户id',
-  `depid` VARCHAR(32)   comment '部门id',
-  `del_flg` VARCHAR(1)   DEFAULT '0' comment '删除标志',
-  `create_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP   comment '创建时间戳'
-
-
-,primary key(id)
-
-
-)
-engine=innodb 
-default charset=utf8 
-comment '用户部门表'
-;
-
-
--- ./tags.xlsx
-
-
-
-
-
-drop table if exists tags;
-CREATE TABLE tags
-(
-
-  `id` VARCHAR(32)   comment 'id',
-  `userid` VARCHAR(32)   comment '用户id',
-  `tag` VARCHAR(400)   comment '标签名称'
-
-
-,primary key(id)
-
-
-)
-engine=innodb 
-default charset=utf8 
-comment '标签表'
-;
-
-
--- ./userapp.xlsx
-
-
-
-
-
-drop table if exists userapp;
-CREATE TABLE userapp
-(
-
-  `id` VARCHAR(32)   comment 'id',
-  `userid` VARCHAR(32)   DEFAULT '0' comment '用户id',
-  `appname` VARCHAR(99)   comment '应用名称',
-  `apikey` VARCHAR(400)   comment 'apikey'
-
-
-,primary key(id)
-
-
-)
-engine=innodb 
-default charset=utf8 
-comment '用户应用'
-;
-
-
 -- ./permission.xlsx
 
 
@@ -302,6 +198,31 @@ comment '权限'
 CREATE  INDEX permission_idx1 ON permission(ptype);
 CREATE  INDEX permission_idx2 ON permission(parentid);
 
+-- ./tags.xlsx
+
+
+
+
+
+drop table if exists tags;
+CREATE TABLE tags
+(
+
+  `id` VARCHAR(32)   comment 'id',
+  `userid` VARCHAR(32)   comment '用户id',
+  `tag` VARCHAR(400)   comment '标签名称'
+
+
+,primary key(id)
+
+
+)
+engine=innodb 
+default charset=utf8 
+comment '标签表'
+;
+
+
 -- ./taging.xlsx
 
 
@@ -327,20 +248,26 @@ comment '打标签'
 ;
 
 
--- ./device.xlsx
+-- ./iptvchannels.xlsx
 
 
 
 
 
-drop table if exists device;
-CREATE TABLE device
+drop table if exists iptvchannels;
+CREATE TABLE iptvchannels
 (
 
-  `id` VARCHAR(32)   comment 'id',
-  `name` VARCHAR(255)   comment '设备名称',
-  `takeover_flg` VARCHAR(1)   comment '接管标志',
-  `userid` VARCHAR(32)   comment '用户id'
+  `id` VARCHAR(32)   comment '编号',
+  `tv_group` VARCHAR(500)   comment '频道组',
+  `tv_name` VARCHAR(500)   comment '频道名称',
+  `logo_url` VARCHAR(1000)   comment '台标url',
+  `url` VARCHAR(1000)   comment 'url',
+  `media_type` VARCHAR(100)   comment '媒体类型',
+  `download_date` VARCHAR(10)   comment '下载日期',
+  `channel_delay` int   comment '频道延迟',
+  `channel_grade` int   comment '频道等级',
+  `del_flg` VARCHAR(1)   comment '删除标志'
 
 
 ,primary key(id)
@@ -349,9 +276,12 @@ CREATE TABLE device
 )
 engine=innodb 
 default charset=utf8 
-comment '设备表'
+comment 'IPTV频道清单'
 ;
 
+CREATE  INDEX iptvchannels_idx1 ON iptvchannels(tv_group);
+CREATE  INDEX iptvchannels_idx2 ON iptvchannels(tv_name);
+CREATE UNIQUE INDEX iptvchannels_idx3 ON iptvchannels(url);
 
 -- ./users.xlsx
 
@@ -451,6 +381,33 @@ insert into users (id,username,password) values (' KindDove258',' KindDove258','
 insert into users (id,username,password) values (' GentleBear159',' GentleBear159','QUZVcXg5V1p1STMybG5Ia+zDtngv7A==');
 
 
+-- ./userdepartment.xlsx
+
+
+
+
+
+drop table if exists userdepartment;
+CREATE TABLE userdepartment
+(
+
+  `id` VARCHAR(32)   comment 'id',
+  `userid` VARCHAR(32)   comment '用户id',
+  `depid` VARCHAR(32)   comment '部门id',
+  `del_flg` VARCHAR(1)   DEFAULT '0' comment '删除标志',
+  `create_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP   comment '创建时间戳'
+
+
+,primary key(id)
+
+
+)
+engine=innodb 
+default charset=utf8 
+comment '用户部门表'
+;
+
+
 -- ./channelfailed.xlsx
 
 
@@ -477,20 +434,20 @@ comment '频道播放失败'
 ;
 
 
--- ./playhistory.xlsx
+-- ./appcodes_kv.xlsx
 
 
 
 
 
-drop table if exists playhistory;
-CREATE TABLE playhistory
+drop table if exists appcodes_kv;
+CREATE TABLE appcodes_kv
 (
 
   `id` VARCHAR(32)   comment 'id',
-  `deviceid` VARCHAR(32)   comment '设备id',
-  `channelid` VARCHAR(32)   comment '频道id',
-  `playtime` TIMESTAMP DEFAULT CURRENT_TIMESTAMP   comment '开始时间'
+  `parentid` VARCHAR(32)   comment '父id',
+  `k` VARCHAR(32)   comment '键',
+  `v` VARCHAR(255)   comment '值'
 
 
 ,primary key(id)
@@ -499,7 +456,50 @@ CREATE TABLE playhistory
 )
 engine=innodb 
 default charset=utf8 
-comment '播放历史'
+comment '编码键值表'
 ;
+
+CREATE UNIQUE INDEX appcodes_kv_idx1 ON appcodes_kv(parentid,k);
+CREATE  INDEX appcodes_kv_idx2 ON appcodes_kv(parentid);
+insert into appcodes_kv (id,parentid,k,v) values ('code0001','resp_mode','0','stream');
+insert into appcodes_kv (id,parentid,k,v) values ('code0002','resp_mode','1','sync');
+insert into appcodes_kv (id,parentid,k,v) values ('code0003','resp_mode','2','async');
+insert into appcodes_kv (id,parentid,k,v) values ('code0004','params_type','0','model');
+insert into appcodes_kv (id,parentid,k,v) values ('code0005','params_type','1','modelinstance');
+insert into appcodes_kv (id,parentid,k,v) values ('code0006','params_type','2','user');
+insert into appcodes_kv (id,parentid,k,v) values ('code0007','params_type','3','session');
+insert into appcodes_kv (id,parentid,k,v) values ('code0008','code_hierarchy','0','one l');
+insert into appcodes_kv (id,parentid,k,v) values ('code0009','code_hierarchy','1','hierarchy');
+insert into appcodes_kv (id,parentid,k,v) values ('code0010','minimax_acc_status','0','enabled');
+insert into appcodes_kv (id,parentid,k,v) values ('code0011','minimax_acc_status','2','disabled');
+insert into appcodes_kv (id,parentid,k,v) values ('code0012','datatype','str','str');
+insert into appcodes_kv (id,parentid,k,v) values ('code0013','datatype','char','char');
+insert into appcodes_kv (id,parentid,k,v) values ('code0014','datatype','short','short');
+insert into appcodes_kv (id,parentid,k,v) values ('code0015','datatype','long','long');
+insert into appcodes_kv (id,parentid,k,v) values ('code0016','datatype','llong','llong');
+insert into appcodes_kv (id,parentid,k,v) values ('code0017','datatype','date','date');
+insert into appcodes_kv (id,parentid,k,v) values ('code0018','datatype','time','time');
+insert into appcodes_kv (id,parentid,k,v) values ('code0019','datatype','timestamp','timestamp');
+insert into appcodes_kv (id,parentid,k,v) values ('code0020','datatype','float','float');
+insert into appcodes_kv (id,parentid,k,v) values ('code0021','datatype','double','double');
+insert into appcodes_kv (id,parentid,k,v) values ('code0022','datatype','ddouble','ddouble');
+insert into appcodes_kv (id,parentid,k,v) values ('code0023','datatype','decimal','decimal');
+insert into appcodes_kv (id,parentid,k,v) values ('code0024','uitype','str','str');
+insert into appcodes_kv (id,parentid,k,v) values ('code0025','uitype','text','text');
+insert into appcodes_kv (id,parentid,k,v) values ('code0026','uitype','date','date');
+insert into appcodes_kv (id,parentid,k,v) values ('code0027','uitype','int','int');
+insert into appcodes_kv (id,parentid,k,v) values ('code0028','uitype','float','float');
+insert into appcodes_kv (id,parentid,k,v) values ('code0029','uitype','file','file');
+insert into appcodes_kv (id,parentid,k,v) values ('code0030','uitype','email','email');
+insert into appcodes_kv (id,parentid,k,v) values ('code0031','uitype','tel','tel');
+insert into appcodes_kv (id,parentid,k,v) values ('code0032','uitype','audiotext','audiotext');
+insert into appcodes_kv (id,parentid,k,v) values ('code0033','uitype','password','password');
+insert into appcodes_kv (id,parentid,k,v) values ('code0034','uitype','checkbox','checkbox');
+insert into appcodes_kv (id,parentid,k,v) values ('code0035','uitype','check','check');
+insert into appcodes_kv (id,parentid,k,v) values ('code0036','uitype','code','code');
+insert into appcodes_kv (id,parentid,k,v) values ('code0037','yesno','1','yes');
+insert into appcodes_kv (id,parentid,k,v) values ('code0038','yesno','0','no');
+insert into appcodes_kv (id,parentid,k,v) values ('code0039','org_type','0','personal');
+insert into appcodes_kv (id,parentid,k,v) values ('code0040','org_type','1','organization');
 
 
