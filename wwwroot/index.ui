@@ -19,7 +19,7 @@
 				{
 					"widgettype":"urlwidget",
 					"options":{
-						"url":"{{entire_url('iptv.ui')}}"
+						"url":"{{entire_url('search_channels.ui')}}"
 					}
 				}
 			]

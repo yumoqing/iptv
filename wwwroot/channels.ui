@@ -40,16 +40,17 @@
 		{
 			"wid":"self",
 			"event":"row_selected",
-			"actiontype":"script",
-			"target":"root.mytv",
-			"script":"this.setValue(params)"
-		},
-		{
-			"wid":"self",
-			"event":"row_selected",
-			"actiontype":"script",
-			"target":"root.popup",
-			"script":"this.dismiss()"
+			"actiontype":"urlwidget",
+			"target":"PopupWindow",
+			"popup_options":{
+				"archor":"cc",
+				"width":"90%",
+				"height":"90%"
+			},
+			"options":{
+				"url":"{{entire_url('play.ui')}}",
+				"params":{}
+			}
 		}
 	]
 }
