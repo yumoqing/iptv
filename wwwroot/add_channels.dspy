@@ -1,4 +1,4 @@
-url = params_kw.m3u_url
+url = params_kw.url
 debug(f'{params_kw=}, {url=}')
 try:
 	x = await load_url_iptv('iptv', url, 'iptvdb')
