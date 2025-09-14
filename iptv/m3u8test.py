@@ -14,7 +14,7 @@ async def test_channels(channels):
 		except ClientConnectionError as e:
 			c.error_code = 499
 			badchannels.append(c)
-		except Exception as e
+		except Exception as e:
 			debug(f'{c.url}, {e}')
 			c.errorcode = x.status_code
 			badchannels.append(c)

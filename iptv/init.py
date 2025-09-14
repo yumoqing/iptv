@@ -1,16 +1,17 @@
+from ahserver.serverenv import ServerEnv
 from iptv.downloadchannels import load_url_iptv
 from iptv.m3u8test import kickout_badchannels
 
 async def get_channel_by_id(id):
-    db = DBPools()
+	db = DBPools()
 	env = ServerEnv()
 	dbname = env.get_module_dbname('iptv')
-    async with db.sqlorContext(dbname) as sor:
-        recs = await sor.R('iptvchannels', {'id':id, 'del_flg':'0'})
-        if len(recs) < 1:
-            return None
-        return recs[0]
-    return None
+	async with db.sqlorContext(dbname) as sor:
+		recs = await sor.R('iptvchannels', {'id':id, 'del_flg':'0'})
+		if len(recs) < 1:
+			return None
+		return recs[0]
+	return None
 
 def load_iptv():
 	env = ServerEnv()

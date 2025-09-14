@@ -10,7 +10,7 @@ from appPublic.streamhttpclient import StreamHttpClient
 from appPublic.uniqueID import getID
 from appPublic.log import debug
 from sqlor.dbpools import DBPools
-import m3u
+from iptv import m3u
 
 async def download(url):
 	client = StreamHttpClient()
