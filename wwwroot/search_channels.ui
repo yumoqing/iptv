@@ -12,7 +12,7 @@
 				{
 					"widgettype":"urlwidget",
 					"options":{
-						"url":"{{entire_url('channels.ui')}}"
+						"url":"{{entire_url('dc_channels.ui')}}"
 					}
 				}
 			]
