@@ -10,6 +10,7 @@ from time import time
 from appbase.init import load_appbase
 from rbac.init import load_rbac
 from iptv.init import load_iptv
+from bricks_for_python.init import load_pybricks
 
 def get_module_dbname(m):
 	return 'iptvdb'
@@ -19,6 +20,7 @@ def init_func():
 	load_appbase()
 	load_rbac()
 	load_iptv()
+	load_pybricks()
 	g.get_module_dbname = get_module_dbname
 
 if __name__ == '__main__':

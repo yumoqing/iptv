@@ -6,9 +6,15 @@ Wants=systemd-networkd.service
 Requires=nginx.service
 
 [Service]
+User=ymq
+Group=ymq
 Type=forking
-ExecStart=su - ymq -c "py/iptv/script/run.sh"
-ExecStop=su - ymq "bin/killname iptv.py"
+WorkingDirectory=/home/ymq/py/iptv
+ExecStart=/home/ymq/py/iptv/start.sh
+ExecStop=/home/ymq/py/iptv/stop.sh
+StandardOutput=append:/home/ymq/py/iptv/logs/iptv.log
+StandardError=append:/home/ymq/py/iptv/logs/iptv.log
+SyslogIdentifier=iptv
 [Install]
 WantedBy=multi-user.target
 
