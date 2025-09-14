@@ -29,7 +29,7 @@
 			"widgettype":"Title4",
 			"options":{
 				"height":"auto",
-				"otext":"{{params_kw.get('tagname','Liked')}}",
+				"otext":"全球电视📺",
 				"i18n":true,
 				"wrap":true
 			}

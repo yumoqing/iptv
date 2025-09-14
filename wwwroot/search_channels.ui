@@ -30,7 +30,7 @@
 			"event":"changed",
 			"actiontype":"method",
 			"target":"channel_list",
-			"method":"render"
+			"method":"load_first_page"
 		}
 	]
 }

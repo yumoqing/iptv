@@ -12,7 +12,7 @@
 				"otext":"Search"
 			}
 		},
-{% if params_kw._is_mobile == "1" %}
+{% if int(params_kw._is_mobile) == 1 %}
 		{
 			"id":"tv_name",
 			"widgettype":"UiStr",
