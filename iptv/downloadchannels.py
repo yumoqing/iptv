@@ -11,6 +11,7 @@ from appPublic.uniqueID import getID
 from appPublic.log import debug
 from sqlor.dbpools import DBPools
 from iptv import m3u
+from iptv.m3u8test import test_channels
 
 async def download(url):
 	client = StreamHttpClient()
@@ -46,6 +47,7 @@ values
 	${download_date}$,
     '0'
 )"""
+	
 	dup = 0
 	query = """select * from iptvchannels where url=${url}$"""
 	async with pool.sqlorContext(dbname) as sor:
@@ -70,9 +72,10 @@ values
 
 async def load_url_iptv(media_type,url, dbname):
 	clist = await download(url)
-	if clist:
-		debug('%d channels' % len(clist))
-		await saveChannels(media_type,clist, dbname)
+	goodchannels, badchannels = test_channels(clist)
+	if goodchannels:
+		debug('%d channels' % len(goodchannels))
+		await saveChannels(media_type,goodchannels, dbname)
 	else:
 		debug(f'{url} return None')
 

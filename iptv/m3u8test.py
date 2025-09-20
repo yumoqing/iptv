@@ -1,5 +1,8 @@
 from appPublic.log import debug, exception
-from aiohttp import client, ClientConnectionError
+from aiohttp import (
+	client 
+)
+	
 from ahserver.serverenv import ServerEnv
 from sqlor.dbpools import DBPools
 
@@ -11,9 +14,6 @@ async def test_channels(channels):
 			x = await client.get(c.url)
 			x.close()
 			goodchannels.append(c)
-		except ClientConnectionError as e:
-			c.error_code = 499
-			badchannels.append(c)
 		except Exception as e:
 			debug(f'{c.url}, {e}')
 			c.errorcode = x.status_code
