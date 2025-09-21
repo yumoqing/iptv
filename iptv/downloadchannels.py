@@ -11,7 +11,7 @@ from appPublic.uniqueID import getID
 from appPublic.log import debug
 from sqlor.dbpools import DBPools
 from iptv import m3u
-from iptv.m3u8test import test_channels
+from iptv.m3u8test import test_channels, write_goodchannel
 
 async def download(url):
 	client = StreamHttpClient()
@@ -23,59 +23,13 @@ async def download(url):
 	clist = m3u.m3uParser(txt)
 	return clist
 
-async def saveChannels(media_type,clist, dbname):
-	pool = DBPools()
-	sql = """insert into iptvchannels
-(
-	id,
-	tv_group,
-	tv_name,
-	logo_url,
-	url,
-	media_type,
-	download_date,
-    del_flg
-)
-values
-(
-	${id}$,
-	${tv_group}$,
-	${tv_name}$,
-	${logo_url}$,
-	${url}$,
-	${media_type}$,
-	${download_date}$,
-    '0'
-)"""
-	
-	dup = 0
-	query = """select * from iptvchannels where url=${url}$"""
-	async with pool.sqlorContext(dbname) as sor:
-		for r in clist:
-			q = await sor.sqlExe(query,r)
-			if len(q) < 1:
-				r['media_type'] = media_type
-				r['id'] = getID()
-				r['tv_group'] = r.get('group-title','')[:500]
-				r['tv_name'] = r.get('name','')[:500]
-				r['logo_url'] = r.get('tvg-logo',None)
-				if r['logo_url'] and len(r['logo_url']) > 1000:
-					r['logo_url'] = None
-				if len(r['url']) >= 1000:
-					continue;
-				dt = datetime.now()
-				r['download_date'] = '%d-%02d-%02d' % (dt.year,dt.month,dt.day)
-				await sor.sqlExe(sql,r)
-			else:
-				dup += 1
-	debug(f'{dup} exists')
 
 async def load_url_iptv(media_type,url, dbname):
 	clist = await download(url)
-	goodchannels, badchannels = test_channels(clist)
-	if goodchannels:
+	if clist:
 		debug('%d channels' % len(goodchannels))
-		await saveChannels(media_type,goodchannels, dbname)
+		good, bad = await test_channels(clist, if_ok=write_goodchannel)
+		debug(f'{len(good)} new channels add {len(bad)} channels exists')
 	else:
 		debug(f'{url} return None')
 
