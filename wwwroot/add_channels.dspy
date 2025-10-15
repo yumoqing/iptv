@@ -1,7 +1,8 @@
 url = params_kw.url
 debug(f'{params_kw=}, {url=}')
 try:
-	x = await load_url_iptv('iptv', url, 'iptvdb')
+	dbname = get_module_dbname('iptv')
+	x = background_reco(load_url_iptv, url)
 	return {
 		"widgettype":"Message",
 		"options":{

@@ -23,12 +23,77 @@ async def download(url):
 	clist = m3u.m3uParser(txt)
 	return clist
 
+async def check_if_exists(url):
+	env = ServerEnv()
+	dbname = env.get_module_dbname('iptv')
+	db = DBPools()
+	async with db.sqlorContext(dbname) as sor:
+		sql = "select * from iptvchannles where url = ${url}$"
+		recs = await sor.sqlExe(sql, {'url': url})
+		if len(recs) > 0:
+			return True
+	return False
 
-async def load_url_iptv(media_type,url, dbname):
+async def write_goodchannel(b):
+	debug(f'write badchannels({b.url})')
+	env = ServerEnv()
+	dbname = env.get_module_dbname('iptv')
+	db = DBPools()
+	async with db.sqlorContext(dbname) as sor:
+		sql = """insert into iptvchannels
+	(
+		id,
+		tv_group,
+		tv_name,
+		logo_url,
+		url,
+		media_type,
+		download_date,
+		del_flg
+	)
+	values
+	(
+		${id}$,
+		${tv_group}$,
+		${tv_name}$,
+		${logo_url}$,
+		${url}$,
+		${media_type}$,
+		${download_date}$,
+		'0'
+	)"""
+		query = """select * from iptvchannels where url=${url}$"""
+		q = await sor.sqlExe(query,{'url', b['url']})
+		if len(q) == 0:
+			r = copy(b)
+			r['media_type'] = 'iptv'
+			r['id'] = getID()
+			if not r.get('tv_group'):
+				r['tv_group'] = r.get('group-title','')[:500]
+			if not r.get('tv_name'):
+				r['tv_name'] = r.get('name','')[:500]
+			if not r.get('logo_url'):
+				r['logo_url'] = r.get('tvg-logo',None)
+			if r['logo_url'] and len(r['logo_url']) > 1000:
+				r['logo_url'] = None
+			if len(r['url']) >= 1000:
+				return
+			dt = datetime.now()
+			r['download_date'] = '%d-%02d-%02d' % (dt.year,dt.month,dt.day)
+			await sor.sqlExe(sql,r)
+
+async def load_url_iptv(url):
 	clist = await download(url)
-	if clist:
-		debug('%d channels' % len(goodchannels))
-		good, bad = await test_channels(clist, if_ok=write_goodchannel)
+	debug(f'clist={clist}')
+	newchannels = []
+	for c in clist:
+		b = await check_if_exists(c.url)
+		if not b:
+			newchannels.append(c)
+
+	if len(newchannels) > 0:
+		debug('%d new channels' % len(newchannels))
+		good, bad = await test_channels(newchannels, if_ok=write_goodchannel)
 		debug(f'{len(good)} new channels add {len(bad)} channels exists')
 	else:
 		debug(f'{url} return None')
