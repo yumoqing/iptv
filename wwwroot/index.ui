@@ -17,6 +17,14 @@
 			"options":{},
 			"subwidgets":[
 				{
+					"widgettype":"MdWidget",
+					"options":{
+						"md_url":"{{entire_url('iptvsource.md')}}",
+						"css":"scroll",
+						"cheight":10
+					}
+				},
+				{
 					"widgettype":"urlwidget",
 					"options":{
 						"url":"{{entire_url('search_channels.ui')}}"

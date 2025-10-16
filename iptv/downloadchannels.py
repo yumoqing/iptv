@@ -67,7 +67,7 @@ async def write_goodchannel(b):
 		query = """select * from iptvchannels where url=${url}$"""
 		q = await sor.sqlExe(query,{'url': b['url']})
 		if len(q) == 0:
-			r = copy(b)
+			r = b.copy()
 			r['media_type'] = 'iptv'
 			r['id'] = getID()
 			if not r.get('tv_group'):
