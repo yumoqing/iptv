@@ -27,7 +27,7 @@
 				{
 					"widgettype":"urlwidget",
 					"options":{
-						"url":"{{entire_url('search_channels.ui')}}"
+						"url":"{{entire_url('tabs.ui')}}"
 					}
 				}
 			]

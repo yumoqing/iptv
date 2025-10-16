@@ -5,12 +5,23 @@
 	},
 	"subwidgets":[
 		{
-			"widgettype":"Icon",
-			"options":{
-				"url":"{{entire_url('/imgs/atvoe.svg')}}",
-				"cursor":"pointer",
-				"rate":1.5
-			},
+			"widgettype": "HBox",
+			"options":{},
+			"subwidgets":[
+				{
+					"widgettype":"Icon",
+					"options":{
+						"url":"{{entire_url('/imgs/atvoe.svg')}}",
+						"cursor":"pointer",
+						"rate":1.5
+					}
+				},{
+					"widgettype":"Title6",
+					"options":{
+						"text":"All TV On Earth"
+					}
+				}
+			],
 			"binds":[
 				{
 					"wid":"self",
@@ -25,13 +36,8 @@
 			]
 		},
 		{
-			"id":"cur_tag",
-			"widgettype":"Title4",
+			"widgettype":"Filler",
 			"options":{
-				"height":"auto",
-				"otext":"全球电视📺",
-				"i18n":true,
-				"wrap":true
 			}
 		}
 	]
