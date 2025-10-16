@@ -1,6 +1,7 @@
 {
 	"widgettype":"HBox",
 	"options":{
+		"width":"100%",
 		"cheight":2
 	},
 	"subwidgets":[
