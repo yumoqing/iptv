@@ -1,0 +1,6 @@
+{
+	"widgettype":"MdWidget",
+	"options":{
+		"md_url":"{{entire_url('iptvsource.md')}}"
+	}
+}
