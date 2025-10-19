@@ -28,7 +28,7 @@
 				"label":"搜索频道",
 				"url":"{{entire_url('iptvchannels.ui')}}"
 			},
-{% if params_kw._is_mobile != '1' %}
+{% if int(params_kw._is_mobile) == 0 %}
 			{
 				"name":"tv_mode",
 				"label":"电视模式",

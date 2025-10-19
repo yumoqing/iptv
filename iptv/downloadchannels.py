@@ -36,7 +36,7 @@ async def check_if_exists(url):
 			return True
 	return False
 
-async def write_goodchannel(b):
+async def write_badchannel(b):
 	debug(f'write badchannels({b.url})')
 	env = ServerEnv()
 	dbname = env.get_module_dbname('iptv')
@@ -61,6 +61,57 @@ async def write_goodchannel(b):
 		${logo_url}$,
 		${url}$,
 		${media_type}$,
+		${download_date}$,
+		'1'
+	)"""
+		r = b.copy()
+		r['media_type'] = 'iptv'
+		r['id'] = getID()
+		if not r.get('tv_group'):
+			r['tv_group'] = r.get('group-title','')[:500]
+		if not r.get('tv_name'):
+			r['tv_name'] = r.get('name','')[:500]
+		if not r.get('logo_url'):
+			r['logo_url'] = r.get('tvg-logo',None)
+		if r['logo_url'] and len(r['logo_url']) > 1000:
+			r['logo_url'] = None
+		if len(r['url']) >= 1000:
+			return
+		dt = datetime.now()
+		r['download_date'] = '%d-%02d-%02d' % (dt.year,dt.month,dt.day)
+		await sor.sqlExe(sql,r)
+		await sor.C('badchannels', {
+				'id': getID(),
+				'channelid': r['id']
+		})
+
+async def write_goodchannel(b):
+	debug(f'write goodchannels({b.url})')
+	env = ServerEnv()
+	dbname = env.get_module_dbname('iptv')
+	db = DBPools()
+	async with db.sqlorContext(dbname) as sor:
+		sql = """insert into iptvchannels
+	(
+		id,
+		tv_group,
+		tv_name,
+		logo_url,
+		url,
+		media_type,
+		channel_delay,
+		download_date,
+		del_flg
+	)
+	values
+	(
+		${id}$,
+		${tv_group}$,
+		${tv_name}$,
+		${logo_url}$,
+		${url}$,
+		${media_type}$,
+		${channel_delay}$,
 		${download_date}$,
 		'0'
 	)"""
@@ -95,7 +146,9 @@ async def load_url_iptv(url):
 
 	if len(newchannels) > 0:
 		debug('%d new channels' % len(newchannels))
-		good, bad = await test_channels(newchannels, if_ok=write_goodchannel)
+		good, bad = await test_channels(newchannels, 
+			if_failed=write_badchannel,
+			if_ok=write_goodchannel)
 		debug(f'{len(good)} new channels add {len(bad)} channels exists')
 	else:
 		debug(f'{url} return None')
