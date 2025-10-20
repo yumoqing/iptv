@@ -12,6 +12,8 @@
 				{
 					"widgettype":"Icon",
 					"options":{
+						"cwidth": 1.5,
+						"cheight": 1,5,
 						"url":"{{entire_url('/imgs/atvoe.svg')}}",
 						"cursor":"pointer",
 						"rate":1.5
