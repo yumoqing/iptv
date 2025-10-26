@@ -42,7 +42,14 @@
 			"widgettype":"Filler",
 			"options":{
 			}
-		}
+		},        
+		{
+            "widgettype":"urlwidget",
+            "options":{
+                "url":"{{entire_url('/rbac/user/user_panel.ui')}}"
+            }
+        }
+
 	]
 }
 
