@@ -1,0 +1,63 @@
+{% set c = get_channel_by_id(params_kw.id) %}
+{% if c %}
+{
+	"widgettype":"HBox",
+	"options":{
+{% if int(params_kw._is_mobile) == 1 %}
+		"width": "49.5%"
+{% else %}
+		"cwidth":22,
+{% endif %}
+		"cheight":5
+	},
+	"subwidgets":[
+		{
+			"widgettype":"Image",
+			"options":{
+				"cwidth":1.5,
+				"cheight":1.5,
+				"url":"${logo_url}",
+				"default_url":"/imgs/tv.png"
+			}
+		},
+		{
+			"widgettype":"Text",
+			"options":{
+				"text":"${tv_name}",
+				"wrap": true,
+				"halign":"left"
+			}
+		}
+	],
+	"binds":[
+		{
+			"wid":"self",
+			"event":"click",
+			"actiontype":"urlwidget",
+			"target":"PopupWindow",
+			"popup_options":{
+				"width":"80%",
+				"height":"80%",
+				"title":"${tv_name}"
+			},
+			"options":{
+				"params":{
+					"tv_name": "${tv_name}",
+					"url":"${url}",
+					"id":"${id}"
+				},
+				"method": "POST",
+				"url":"/play.ui"
+			}
+		}
+	]
+}
+{% else %}
+{
+	"widgettype": "Text",
+	"options":{
+		"i18n":true,
+		"otext": "channel not exists"
+	}
+}
+{% endif %}
