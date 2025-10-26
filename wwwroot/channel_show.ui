@@ -20,6 +20,7 @@
 		{
 			"widgettype":"Text",
 			"options":{
+				"css": "filler",
 				"text":"{{c.tv_name}}",
 				"wrap": true,
 				"halign":"left"
