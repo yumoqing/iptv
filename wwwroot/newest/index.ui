@@ -12,7 +12,7 @@
 		"record_view":{
 			"widgettype": "urlwidget",
 			"options":{
-				"url": "{{entire_url('channel_show.ui')}}",
+				"url": "{{entire_url('/channel_show.ui')}}",
 				"params": {
 					"id": "${id}"
 				}
