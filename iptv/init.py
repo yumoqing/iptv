@@ -1,4 +1,5 @@
 from ahserver.serverenv import ServerEnv
+from sqlor.dbpools import DBPools
 from iptv.downloadchannels import load_url_iptv
 from iptv.m3u8test import kickout_badchannels
 
