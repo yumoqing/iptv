@@ -4,11 +4,8 @@
 	"widgettype":"HBox",
 	"options":{
 		"css": "card",
-{% if int(params_kw._is_mobile) == 1 %}
-		"width": "49.5%",
-{% else %}
+		"width": "100%",
 		"cwidth":22,
-{% endif %}
 		"cheight":5
 	},
 	"subwidgets":[
