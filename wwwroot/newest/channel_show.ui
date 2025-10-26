@@ -4,7 +4,7 @@
 	"widgettype":"HBox",
 	"options":{
 {% if int(params_kw._is_mobile) == 1 %}
-		"width": "49.5%"
+		"width": "49.5%",
 {% else %}
 		"cwidth":22,
 {% endif %}
